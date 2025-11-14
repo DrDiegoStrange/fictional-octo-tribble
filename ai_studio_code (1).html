@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maniobras, Test y Signos de Semiología Osteoarticular by DrStrange</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+            --color-primary-rgb: 255, 127, 0;
+            --color-bg-1: rgba(59, 130, 246, 0.08);
+            --color-bg-2: rgba(245, 158, 11, 0.08);
+            --color-bg-3: rgba(34, 197, 94, 0.08);
+            --color-bg-4: rgba(239, 68, 68, 0.08);
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-white);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: #FF7F00;
+            --color-primary-hover: #E66A00;
+            --color-border: rgba(94, 82, 64, 0.2);
+            --color-success: #16a34a;
+            --color-error: #dc2626;
+            --font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .app-container { min-height: 100vh; display: flex; flex-direction: column; }
+
+        .header {
+            background: linear-gradient(135deg, #FF8F00 0%, #E66A00 100%);
+            color: white;
+            padding: 20px 24px;
+            box-shadow: 0 4px 12px rgba(var(--color-primary-rgb), 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { font-size: 24px; font-weight: 600; }
+        .breadcrumb { font-size: 14px; opacity: 0.9; margin-top: 4px; }
+
+        .btn-home {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s ease;
+        }
+        .btn-home:hover { background: rgba(255, 255, 255, 0.3); }
+
+        .main-content { flex: 1; max-width: 1200px; width: 100%; margin: 0 auto; padding: 32px 24px; }
+        
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 24px; }
+
+        .menu-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+        }
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(var(--color-primary-rgb), 0.15);
+            border-color: var(--color-primary);
+        }
+        .menu-card-icon { font-size: 40px; margin-bottom: 16px; }
+        .menu-card h3 { font-size: 20px; margin-bottom: 8px; color: var(--color-text); }
+        .menu-card p { color: var(--color-text-secondary); font-size: 14px; margin: 0; flex-grow: 1; }
+        
+        #reviewHardCard { background-color: #fffbe6; border-color: #facc15; }
+        #reviewHardCard:hover { box-shadow: 0 8px 20px rgba(250, 204, 21, 0.2); border-color: #facc15; }
+
+        .screen { display: none; }
+        .screen.active { display: block; animation: fadeIn 0.4s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .btn {
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(var(--color-primary-rgb), 0.2);
+        }
+        .btn:hover { background: var(--color-primary-hover); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(var(--color-primary-rgb), 0.3); }
+        .btn:disabled { background: #d4d4d4; cursor: not-allowed; transform: none; box-shadow: none; }
+        
+        .segment-selector { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+        .segment-btn {
+            background: var(--color-surface);
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+            padding: 10px 20px;
+            border-radius: 9999px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .segment-btn:hover { background: rgba(var(--color-primary-rgb), 0.1); border-color: var(--color-primary); }
+        .segment-btn.active { background: var(--color-primary); color: white; border-color: var(--color-primary); }
+
+        .quiz-container, .flashcard-container, .exam-container, .search-container, .stats-container {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin-top: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .question-card { background: var(--color-background); border: 1px solid var(--color-border); border-radius: 10px; padding: 24px; margin-bottom: 24px; }
+        .question-text { font-size: 18px; font-weight: 600; margin-bottom: 20px; color: var(--color-text); }
+        .options { display: flex; flex-direction: column; gap: 12px; }
+
+        .option-btn {
+            background: var(--color-surface);
+            color: var(--color-text);
+            border: 2px solid var(--color-border);
+            padding: 16px;
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            text-align: left;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+        .option-btn:not(:disabled):hover { border-color: var(--color-primary); background: rgba(var(--color-primary-rgb), 0.05); }
+        .option-btn.selected { border-color: var(--color-primary); box-shadow: 0 0 0 2px rgba(var(--color-primary-rgb), 0.2); }
+        .option-btn.correct { background: var(--color-bg-3); border-color: var(--color-success); color: #15803d; animation: pulseCorrect 0.5s ease; }
+        .option-btn.incorrect { background: var(--color-bg-4); border-color: var(--color-error); color: #b91c1c; animation: shakeIncorrect 0.5s ease; }
+        
+        @keyframes pulseCorrect { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+        @keyframes shakeIncorrect { 0%, 100% { transform: translateX(0); } 10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); } 20%, 40%, 60%, 80% { transform: translateX(5px); } }
+
+        .feedback { margin-top: 16px; padding: 16px; border-radius: var(--radius-base); font-size: 16px; border: 1px solid; }
+        .feedback.correct { background: var(--color-bg-3); border-color: var(--color-success); color: #15803d; }
+        .feedback.incorrect { background: var(--color-bg-4); border-color: var(--color-error); color: #b91c1c; }
+
+        .score-display { display: flex; justify-content: space-around; margin-top: 24px; padding: 20px; background: var(--color-bg-2); border-radius: var(--radius-base); }
+        .score-item { text-align: center; }
+        .score-value { font-size: 28px; font-weight: 700; color: var(--color-primary); }
+        .score-label { font-size: 14px; color: var(--color-text-secondary); margin-top: 4px; }
+        
+        .flashcard { perspective: 1000px; width: 100%; max-width: 600px; height: 400px; margin: 24px auto; }
+        .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+        .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+        .flashcard-front, .flashcard-back {
+            position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex;
+            flex-direction: column; justify-content: center; align-items: center; padding: 40px;
+            background: var(--color-surface); border: 2px solid var(--color-border); border-radius: 15px; box-shadow: var(--shadow-md);
+        }
+        .flashcard-back { transform: rotateY(180deg); background: #fdfaf6; overflow-y: auto; }
+        .flashcard-title { font-size: 28px; font-weight: 600; text-align: center; margin-bottom: 16px; color: var(--color-text); }
+        .flashcard-detail { width: 100%; text-align: left; margin: 10px 0; font-size: 16px; line-height: 1.7; }
+        .flashcard-detail strong { color: var(--color-primary); }
+        .flashcard-controls { display: flex; gap: 16px; margin-top: 24px; justify-content: center; }
+
+        .search-box {
+            width: 100%; padding: 16px; font-size: 18px; border: 2px solid var(--color-border);
+            border-radius: var(--radius-base); background: var(--color-surface); color: var(--color-text);
+            transition: border-color 0.2s ease;
+        }
+        .search-box:focus { outline: none; border-color: var(--color-primary); }
+        .search-results { margin-top: 24px; display: flex; flex-direction: column; gap: 16px; }
+        .result-card {
+            background: var(--color-surface); border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg); padding: 24px; transition: all 0.2s ease; box-shadow: var(--shadow-sm);
+        }
+        .result-card:hover { border-color: var(--color-primary); transform: translateY(-2px); }
+        .result-title { font-size: 20px; font-weight: 600; color: var(--color-primary); margin-bottom: 12px; }
+        .result-segment { display: inline-block; background: rgba(var(--color-primary-rgb), 0.1); color: #a15200; padding: 6px 16px; border-radius: 9999px; font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+        .result-detail { margin: 10px 0; font-size: 15px; color: var(--color-text); line-height: 1.6; }
+        mark { background-color: #fef08a; padding: 2px; border-radius: 3px; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 24px 0; }
+        .stat-card { background: var(--color-background); padding: 20px; border-radius: var(--radius-base); border: 1px solid var(--color-border); text-align: center; }
+        .stat-value { font-size: 36px; font-weight: 700; color: var(--color-primary); }
+        .stat-label { font-size: 14px; color: var(--color-text-secondary); margin-top: 8px; }
+
+        .results-summary { text-align: center; margin: 32px 0; }
+        .results-percentage { font-size: 72px; font-weight: 700; color: var(--color-primary); margin: 24px 0; }
+        .results-message { font-size: 20px; color: var(--color-text); margin-bottom: 32px; }
+
+        .wrong-answers { margin-top: 32px; text-align: left; }
+        .wrong-answer-card {
+            background: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        .action-buttons { display: flex; gap: 16px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+        
+        /* Stats Progress Bar */
+        .stat-progress-bar { width: 100%; background-color: #e5e7eb; border-radius: 9999px; height: 12px; margin-top: 8px; }
+        .stat-progress-fill { height: 100%; border-radius: 9999px; transition: width 0.5s ease; }
+        .stat-progress-container { padding: 12px; background: var(--color-background); margin: 8px 0; border-radius: var(--radius-base); }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 20px; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .flashcard { height: 450px; }
+            .main-content { padding: 20px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <div>
+                    <h1>Semiología Osteoarticular</h1>
+                    <div class="breadcrumb" id="breadcrumb">Inicio</div>
+                </div>
+                <button class="btn-home" onclick="showScreen('menu')" id="homeBtn" style="display: none;">🏠 Inicio</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Main Menu -->
+            <div id="menu" class="screen active">
+                 <div class="welcome-text" style="text-align: center; margin-bottom: 32px;">
+                    <h2 style="font-size: 28px; margin-bottom: 16px;">Plataforma de Estudio 🎓</h2>
+                    <p style="font-size: 18px; color: var(--color-text-secondary);">Domina las maniobras, tests y signos para Semiología II</p>
+                </div>
+
+                <div class="menu-grid">
+                    <div class="menu-card" onclick="showScreen('quiz')">
+                        <div class="menu-card-icon">📝</div>
+                        <h3>Quiz por Segmentos</h3>
+                        <p>Practica con preguntas aleatorias por región anatómica y recibe feedback inmediato.</p>
+                    </div>
+
+                    <div class="menu-card" onclick="showScreen('flashcards')">
+                        <div class="menu-card-icon">🎴</div>
+                        <h3>Flashcards Interactivas</h3>
+                        <p>Memoriza técnicas y criterios con tarjetas de estudio con efecto de volteo.</p>
+                    </div>
+
+                    <div id="reviewHardCard" class="menu-card" onclick="startReviewMode()" style="display: none;">
+                        <div class="menu-card-icon">🧠</div>
+                        <h3>Repasar Difíciles</h3>
+                        <p>Concéntrate en las flashcards que marcaste como difíciles para dominarlas.</p>
+                    </div>
+
+                    <div class="menu-card" onclick="showScreen('exam')">
+                        <div class="menu-card-icon">⏱️</div>
+                        <h3>Examen Simulado</h3>
+                        <p>Ponte a prueba con 20 preguntas aleatorias, tiempo opcional y revisión de errores.</p>
+                    </div>
+
+                    <div class="menu-card" onclick="showScreen('search')">
+                        <div class="menu-card-icon">🔍</div>
+                        <h3>Búsqueda Rápida</h3>
+                        <p>Encuentra cualquier maniobra al instante por su nombre o segmento corporal.</p>
+                    </div>
+
+                    <div class="menu-card" onclick="showScreen('stats')">
+                        <div class="menu-card-icon">📊</div>
+                        <h3>Mis Estadísticas</h3>
+                        <p>Visualiza tu progreso, rendimiento por segmento y logros obtenidos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Mode -->
+            <div id="quiz" class="screen">
+                <h2>Quiz por Segmentos</h2>
+                <p>Selecciona un segmento corporal para comenzar a practicar:</p>
+                <div class="segment-selector" id="quizSegments"></div>
+                <div id="quizContent" style="display: none;">
+                    <div class="quiz-container">
+                        <div class="question-card">
+                            <div class="question-text" id="quizQuestion"></div>
+                            <div class="options" id="quizOptions"></div>
+                            <div id="quizFeedback"></div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn" onclick="nextQuizQuestion()" id="nextQuizBtn" style="display: none;">Siguiente Pregunta →</button>
+                        </div>
+                    </div>
+                    <div class="score-display">
+                        <div class="score-item"><div class="score-value" id="quizCorrect">0</div><div class="score-label">✅ Correctas</div></div>
+                        <div class="score-item"><div class="score-value" id="quizIncorrect">0</div><div class="score-label">❌ Incorrectas</div></div>
+                        <div class="score-item"><div class="score-value" id="quizTotal">0</div><div class="score-label">📊 Total</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flashcards Mode -->
+            <div id="flashcards" class="screen">
+                <h2 id="flashcardModeTitle">Flashcards Interactivas</h2>
+                <p>Haz clic en la tarjeta para voltearla y ver los detalles. Marca si te resulta fácil o difícil.</p>
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard" onclick="flipCard()">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <div class="flashcard-title" id="flashcardName"></div>
+                                <div class="flashcard-content" id="flashcardSegment"></div>
+                            </div>
+                            <div class="flashcard-back">
+                                <div class="flashcard-detail" id="flashcardDetails"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flashcard-controls">
+                        <button class="btn" onclick="previousCard()">← Anterior</button>
+                        <button class="btn" onclick="nextCard()">Siguiente →</button>
+                    </div>
+                    <div id="flashcardCounter" style="text-align: center; margin-top: 12px; color: var(--color-text-secondary); font-size: 14px;"></div>
+                    <div class="action-buttons">
+                        <button class="btn" onclick="markDifficulty('easy')" style="background: var(--color-success);">😊 Fácil</button>
+                        <button class="btn" onclick="markDifficulty('hard')" style="background: var(--color-error);">😓 Difícil</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Exam Mode, Search, Stats... (resto del HTML como en tu original pero con las IDs que el JS espera) -->
+            <!-- Exam Mode -->
+            <div id="exam" class="screen">
+                <div id="examSetup">
+                    <h2>Examen Simulado</h2>
+                    <p>Ponte a prueba con 20 preguntas aleatorias de todas las maniobras.</p>
+                    <div class="exam-container">
+                        <h3>Configuración</h3>
+                        <div style="margin: 20px 0;">
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" id="timerCheckbox" style="width: 20px; height: 20px;">
+                                <span>Activar tiempo límite (15 minutos)</span>
+                            </label>
+                        </div>
+                        <button class="btn" onclick="startExam()">Comenzar Examen 🚀</button>
+                    </div>
+                </div>
+
+                <div id="examContent" style="display: none;">
+                    <div id="examTimer" style="display: none; font-size: 20px; font-weight: 600; color: var(--color-primary); margin: 16px 0; text-align: center;">
+                        ⏱️ <span id="timerDisplay">15:00</span>
+                    </div>
+                    <div id="examCounter" style="text-align: center; font-size: 14px; color: var(--color-text-secondary); margin-bottom: 16px;"></div>
+                    <div class="exam-container">
+                        <div class="question-card">
+                            <div class="question-text" id="examQuestion"></div>
+                            <div class="options" id="examOptions"></div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn" onclick="submitExamAnswer()" id="examSubmitBtn">Responder</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="examResults" style="display: none;">
+                    <div class="results-summary">
+                        <h2>¡Examen Completado! 🎉</h2>
+                        <div class="results-percentage" id="examPercentage"></div>
+                        <div class="results-message" id="examMessage"></div>
+                        <div class="score-display">
+                            <div class="score-item"><div class="score-value" id="examCorrectCount">0</div><div class="score-label">✅ Correctas</div></div>
+                            <div class="score-item"><div class="score-value" id="examIncorrectCount">0</div><div class="score-label">❌ Incorrectas</div></div>
+                        </div>
+                    </div>
+                    <div class="wrong-answers" id="wrongAnswersSection"></div>
+                    <div class="action-buttons">
+                        <button class="btn" onclick="resetExam()">Nuevo Examen 🔄</button>
+                        <button class="btn" onclick="showScreen('menu')" style="background: #6b7280;">Volver al Inicio 🏠</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Mode -->
+            <div id="search" class="screen">
+                <h2>Búsqueda Rápida</h2>
+                <p>Encuentra cualquier maniobra por nombre, estructura o segmento corporal.</p>
+                <div class="search-container">
+                    <input type="text" class="search-box" id="searchInput" placeholder="Ej: Jobe, LCA, Hombro..." oninput="performSearch()">
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+            </div>
+
+            <!-- Statistics Mode -->
+            <div id="stats" class="screen">
+                <h2>Estadísticas de Estudio</h2>
+                <p>Visualiza tu progreso y rendimiento general.</p>
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-value" id="totalPracticed">0</div><div class="stat-label">Maniobras Practicadas</div></div>
+                    <div class="stat-card"><div class="stat-value" id="totalQuestions">0</div><div class="stat-label">Preguntas Respondidas</div></div>
+                    <div class="stat-card"><div class="stat-value" id="successRate">0%</div><div class="stat-label">Tasa de Aciertos</div></div>
+                    <div class="stat-card"><div class="stat-value" id="hardManeuvers">0</div><div class="stat-label">Marcadas como Difíciles</div></div>
+                </div>
+                
+                 <div class="stats-container">
+                    <h3>📊 Progreso por Segmento</h3>
+                    <div id="quizSegmentStats"></div>
+                </div>
+                
+                <div class="stats-container">
+                    <h3>🧠 Maniobras a Repasar</h3>
+                    <div id="hardestManeuvers"></div>
+                </div>
+                
+                 <div class="stats-container">
+                    <h3>📈 Historial de Exámenes</h3>
+                    <div id="examHistoryDisplay"></div>
+                </div>
+
+                <div class="stats-container">
+                    <h3>💾 Gestión de Datos</h3>
+                    <p>Respalda tu progreso para usarlo en otro dispositivo o navegador.</p>
+                    <div class="action-buttons" style="margin-top: 20px;">
+                        <button class="btn" onclick="exportProgress()">📥 Exportar Progreso</button>
+                        <button class="btn" onclick="importProgress()" style="background: var(--color-success);">📤 Importar Progreso</button>
+                    </div>
+                    <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="handleFileImport(event)">
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+    <script>
+        const maniobras = [
+            {
+                nombre: "Signo de la tecla",
+                segmento: "Hombro/Clavícula",
+                estructura_evaluada: "Articulación acromioclavicular y ligamentos coracoclaviculares",
+                tecnica_completa: "Con el paciente sentado o de pie, el examinador estabiliza el acromion con una mano y con la otra presiona la clavícula distal hacia abajo. Se observa si la clavícula se deprime anormalmente como una tecla de piano.",
+                criterio_positividad: "Se observa deformidad y la clavícula se puede deprimir como una tecla, con un hundimiento anormal.",
+                diagnostico: "Luxación o disyunción acromioclavicular",
+                tips: "Imagina una tecla de piano: se hunde y regresa al soltar la presión."
+            },
+            {
+                nombre: "Signo de la charretera",
+                segmento: "Hombro",
+                estructura_evaluada: "Articulación glenohumeral y cabeza del húmero",
+                tecnica_completa: "Es un signo de inspección. Se observa el contorno del hombro afectado, identificando la pérdida del contorno redondeado normal y una depresión visible debajo del acromion.",
+                criterio_positividad: "Pérdida del contorno redondeado del hombro con una depresión subacromial, creando la apariencia de una charretera militar.",
+                diagnostico: "Luxación de hombro anteroinferior",
+                tips: "La 'charretera' es la depresión que se forma, como en un uniforme militar."
+            },
+            {
+                nombre: "Signo de Neer",
+                segmento: "Hombro",
+                estructura_evaluada: "Espacio subacromial (manguito rotador y bursa)",
+                tecnica_completa: "Con el paciente sentado, el examinador estabiliza la escápula con una mano y realiza una flexión anterior máxima y pasiva del hombro con la otra.",
+                criterio_positividad: "Dolor en la región anterior del hombro durante la flexión máxima.",
+                diagnostico: "Pinzamiento subacromial (Síndrome de Impingement)",
+                tips: "Neer va hacia adeNte (flexión aNterior)."
+            },
+            {
+                nombre: "Signo de Hawkins-Kennedy",
+                segmento: "Hombro",
+                estructura_evaluada: "Espacio subacromial y tendones del manguito rotador",
+                tecnica_completa: "Se posiciona el hombro y el codo del paciente en 90° de flexión. Luego, el examinador realiza una rotación interna forzada y pasiva del hombro.",
+                criterio_positividad: "Dolor en la región subacromial durante la rotación interna forzada.",
+                diagnostico: "Pinzamiento subacromial",
+                tips: "Hawkins es como un halcón que gira sus alas hacia adentro (rotación interna)."
+            },
+            {
+                nombre: "Test de Jobe (Empty Can Test)",
+                segmento: "Hombro",
+                estructura_evaluada: "Músculo y tendón del supraespinoso",
+                tecnica_completa: "Se posicionan los brazos del paciente en 90° de abducción en el plano escapular (30° de flexión anterior) con los pulgares apuntando hacia abajo. Se aplica una fuerza descendente mientras el paciente intenta resistir.",
+                criterio_positividad: "Debilidad para resistir la fuerza y/o dolor en el hombro.",
+                diagnostico: "Lesión del supraespinoso (tendinopatía o desgarro)",
+                tips: "Jobe es como sostener una lata vacía (Empty Can) con los pulgares hacia abajo."
+            },
+            {
+                nombre: "Test de Rotación Externa contra Resistencia",
+                segmento: "Hombro",
+                estructura_evaluada: "Músculo infraespinoso",
+                tecnica_completa: "Con el codo del paciente flexionado a 90° y pegado al tronco, se le pide que realice una rotación externa del antebrazo contra la resistencia aplicada por el examinador.",
+                criterio_positividad: "Dolor o debilidad durante la rotación externa resistida.",
+                diagnostico: "Lesión del infraespinoso",
+                tips: "Infraespinoso = rotación EXterna."
+            },
+            {
+                nombre: "Belly Press Test (Prueba de Napoleón)",
+                segmento: "Hombro",
+                estructura_evaluada: "Músculo subescapular",
+                tecnica_completa: "El paciente presiona con la palma de la mano contra su abdomen. Se observa si, para mantener la presión, el codo se desplaza hacia atrás, indicando una compensación.",
+                criterio_positividad: "El codo se desplaza hacia posterior para poder mantener la presión abdominal (signo de Napoleón).",
+                diagnostico: "Lesión del subescapular",
+                tips: "Si el codo va hacia atrás, el subescapular está débil."
+            },
+            {
+                nombre: "Lift-off Test (Prueba de Despegue)",
+                segmento: "Hombro",
+                estructura_evaluada: "Músculo subescapular",
+                tecnica_completa: "El paciente coloca el dorso de la mano en su espalda a nivel lumbar. Se le pide que separe activamente la mano de la espalda.",
+                criterio_positividad: "Incapacidad para separar la mano de la espalda.",
+                diagnostico: "Lesión completa del subescapular (más específico que Belly Press)",
+                tips: "Lift-off = 'despegar' la mano de la espalda."
+            },
+            {
+                nombre: "Cross-Arm Test (Prueba de Aducción Cruzada)",
+                segmento: "Hombro/Clavícula",
+                estructura_evaluada: "Articulación acromioclavicular",
+                tecnica_completa: "Con el hombro del paciente en 90° de flexión, el examinador lleva el brazo en aducción horizontal forzada (cruzándolo sobre el pecho).",
+                criterio_positividad: "Dolor localizado en la articulación acromioclavicular.",
+                diagnostico: "Patología acromioclavicular (artrosis, esguince)",
+                tips: "Cruzar el brazo para 'apuntar' a la articulación dolorosa."
+            },
+            {
+                nombre: "Test de Phalen",
+                segmento: "Muñeca/Mano",
+                estructura_evaluada: "Nervio mediano en el túnel del carpo",
+                tecnica_completa: "Se le pide al paciente que mantenga una flexión máxima de ambas muñecas, uniendo los dorsos de las manos, durante 60 segundos.",
+                criterio_positividad: "Aparición de parestesias (hormigueo) en el territorio del nervio mediano (dedos 1°, 2°, 3° y mitad del 4°).",
+                diagnostico: "Síndrome del túnel carpiano",
+                tips: "Phalen es como 'rezar al revés'."
+            },
+            {
+                nombre: "Test de Tinel (Muñeca)",
+                segmento: "Muñeca/Mano",
+                estructura_evaluada: "Nervio mediano en el túnel del carpo",
+                tecnica_completa: "Se realizan percusiones suaves y repetidas con el dedo sobre el túnel del carpo, en la cara anterior de la muñeca.",
+                criterio_positividad: "Aparición de una sensación de corriente eléctrica o parestesias en el territorio del nervio mediano.",
+                diagnostico: "Síndrome del túnel carpiano",
+                tips: "Tinel = 'Timbre' del nervio."
+            },
+            {
+                nombre: "Maniobra de Finkelstein",
+                segmento: "Muñeca/Mano",
+                estructura_evaluada: "Tendones del primer compartimento extensor (Abductor Pollicis Longus y Extensor Pollicis Brevis)",
+                tecnica_completa: "El paciente coloca el pulgar dentro de la palma, cierra el puño y realiza una desviación cubital (ulnar) de la muñeca.",
+                criterio_positividad: "Dolor agudo sobre la apófisis estiloides del radio.",
+                diagnostico: "Tenosinovitis de De Quervain",
+                tips: "Encierra el pulgar y desvía la muñeca 'hacia afuera'."
+            },
+            {
+                nombre: "Test de Schober",
+                segmento: "Columna Lumbar",
+                estructura_evaluada: "Movilidad de la columna lumbar",
+                tecnica_completa: "Se marca la apófisis espinosa de S1 y un punto 10 cm por encima. Se le pide al paciente que realice una flexión anterior máxima y se mide la nueva distancia entre los puntos.",
+                criterio_positividad: "El aumento de la distancia es menor a 5 cm (normalmente aumenta de 5 a 7 cm).",
+                diagnostico: "Limitación de la movilidad lumbar (sugestivo de Espondiloartritis)",
+                tips: "Schober: 10 cm deben convertirse en 15 cm o más."
+            },
+            {
+                nombre: "Test de Adams",
+                segmento: "Columna",
+                estructura_evaluada: "Alineación de la columna vertebral",
+                tecnica_completa: "Es un test de inspección. Se le pide al paciente que se incline hacia adelante (flexión anterior) con las rodillas extendidas. El examinador observa la espalda desde atrás, buscando asimetrías.",
+                criterio_positividad: "Presencia de una giba costal o asimetría paravertebral, que indica rotación vertebral.",
+                diagnostico: "Escoliosis estructural",
+                tips: "Adams = agacharse para buscar la 'joroba' de la escoliosis."
+            },
+            {
+                nombre: "Test de Lasègue (Elevación de la Pierna Recta)",
+                segmento: "Columna Lumbar",
+                estructura_evaluada: "Raíces nerviosas lumbosacras (L4, L5, S1) y nervio ciático",
+                tecnica_completa: "Con el paciente en decúbito supino, el examinador eleva pasivamente la pierna extendida del paciente. Se puede sensibilizar con una dorsiflexión del pie (signo de Bragard).",
+                criterio_positividad: "Aparición de dolor radicular (que se irradia por debajo de la rodilla) entre los 30° y 70° de elevación.",
+                diagnostico: "Radiculopatía lumbosacra (hernia discal)",
+                tips: "Dolor que 'corre' por la pierna al elevarla, no solo tensión en la parte de atrás del muslo."
+            },
+            {
+                nombre: "Test de Spurling",
+                segmento: "Columna Cervical",
+                estructura_evaluada: "Raíces nerviosas cervicales",
+                tecnica_completa: "Con el paciente sentado, el examinador realiza una compresión axial sobre la cabeza mientras el cuello está en extensión y rotado hacia el lado sintomático.",
+                criterio_positividad: "Reproducción del dolor radicular del paciente (dolor que se irradia al brazo).",
+                diagnostico: "Radiculopatía cervical",
+                tips: "Spurling 'aprieta' el cuello para ver si duele el brazo."
+            },
+            {
+                nombre: "Test de Patrick (FABERE)",
+                segmento: "Cadera/Sacroilíaca",
+                estructura_evaluada: "Articulación coxofemoral y sacroilíaca",
+                tecnica_completa: "Paciente en decúbito supino. Se coloca el pie de la pierna a evaluar sobre la rodilla contralateral (posición de '4'). Se aplica una presión hacia abajo en la rodilla flexionada mientras se estabiliza la pelvis.",
+                criterio_positividad: "Dolor en la región inguinal sugiere patología de cadera. Dolor en la región posterior (glútea) sugiere patología sacroilíaca.",
+                diagnostico: "Disfunción coxofemoral o sacroileítis",
+                tips: "FABERE = Flexión, ABducción y Rotación Externa. Dolor delante = cadera; dolor atrás = sacroilíaca."
+            },
+            {
+                nombre: "Test de Trendelenburg",
+                segmento: "Cadera",
+                estructura_evaluada: "Músculo glúteo medio",
+                tecnica_completa: "Se le pide al paciente que se pare en una sola pierna. Se observa si la pelvis del lado que no apoya se mantiene nivelada o cae.",
+                criterio_positividad: "La pelvis del lado no apoyado cae, indicando insuficiencia del glúteo medio del lado de apoyo.",
+                diagnostico: "Insuficiencia del glúteo medio",
+                tips: "Si te paras en la pierna derecha y la cadera izquierda se cae, el glúteo medio derecho es débil."
+            },
+            {
+                nombre: "Signo del Cajón (Anterior y Posterior)",
+                segmento: "Rodilla",
+                estructura_evaluada: "Ligamento Cruzado Anterior (LCA) y Ligamento Cruzado Posterior (LCP)",
+                tecnica_completa: "Paciente con rodilla flexionada a 90°. El examinador se sienta en el pie para fijarlo y tracciona la tibia hacia adelante (cajón anterior) y la empuja hacia atrás (cajón posterior).",
+                criterio_positividad: "Desplazamiento excesivo de la tibia hacia adelante (lesión LCA) o hacia atrás (lesión LCP) en comparación con la rodilla sana.",
+                diagnostico: "Lesión de ligamentos cruzados",
+                tips: "La tibia se mueve como un cajón."
+            },
+            {
+                nombre: "Prueba de Lachman",
+                segmento: "Rodilla",
+                estructura_evaluada: "Ligamento Cruzado Anterior (LCA)",
+                tecnica_completa: "Con la rodilla en 20-30° de flexión, el examinador estabiliza el fémur y tracciona la tibia hacia adelante. Es la prueba más sensible para lesión de LCA.",
+                criterio_positividad: "Traslación anterior excesiva de la tibia con una sensación de tope final blando o ausente.",
+                diagnostico: "Ruptura del LCA",
+                tips: "Lachman es el 'gold standard' para el LCA."
+            },
+            {
+                nombre: "Signo del Bostezo (Valgo y Varo forzado)",
+                segmento: "Rodilla",
+                estructura_evaluada: "Ligamentos Colaterales (Medial y Lateral)",
+                tecnica_completa: "Con la rodilla en extensión completa y luego en 30° de flexión, el examinador aplica una fuerza en valgo (empujando la rodilla hacia adentro) para tensar el ligamento colateral medial, y una fuerza en varo (empujando hacia afuera) para el lateral.",
+                criterio_positividad: "Se percibe una apertura o 'bostezo' excesivo en el lado de la articulación que se está evaluando.",
+                diagnostico: "Lesión de ligamentos colaterales",
+                tips: "Si la rodilla 'bosteza' (se abre), el ligamento de ese lado está dañado."
+            },
+            {
+                nombre: "Prueba de McMurray",
+                segmento: "Rodilla",
+                estructura_evaluada: "Meniscos (medial y lateral)",
+                tecnica_completa: "Con el paciente en decúbito supino, el examinador flexiona completamente la rodilla y rota la tibia (rotación externa para menisco medial, interna para lateral) mientras extiende la rodilla.",
+                criterio_positividad: "Aparición de un chasquido (clic) doloroso palpable o audible durante la maniobra.",
+                diagnostico: "Lesión meniscal",
+                tips: "McMurray 'atrapa' el menisco roto entre el fémur y la tibia."
+            },
+            {
+                nombre: "Prueba de Thompson",
+                segmento: "Tobillo/Pie",
+                estructura_evaluada: "Tendón de Aquiles",
+                tecnica_completa: "Paciente en decúbito prono con los pies colgando. El examinador comprime los músculos de la pantorrilla (gastrocnemios).",
+                criterio_positividad: "Ausencia de flexión plantar del pie al comprimir la pantorrilla. El pie no se mueve.",
+                diagnostico: "Ruptura completa del tendón de Aquiles",
+                tips: "Aprieto la pantorrilla, y si el pie no 'patea', el tendón está roto."
+            }
+        ];
+
+        const state = {
+            currentScreen: 'menu',
+            quiz: {
+                selectedSegment: null,
+                currentQuestion: null,
+                correctAnswers: 0,
+                incorrectAnswers: 0,
+                totalQuestions: 0,
+                answered: false,
+                lastManeuverName: ''
+            },
+            flashcards: {
+                currentIndex: 0,
+                isReviewMode: false,
+                difficultManeuvers: []
+            },
+            exam: {
+                questions: [],
+                currentIndex: 0,
+                answers: [],
+                timerEnabled: false,
+                timeLeft: 900,
+                timerInterval: null
+            },
+            stats: {
+                quizBySegment: {},
+                examHistory: [],
+                flashcardsDifficult: [],
+                maneuverStats: {}
+            },
+            firstVisit: true
+        };
+
+        function saveProgress() {
+            try {
+                localStorage.setItem('semioOsteoProgress_v2', JSON.stringify(state.stats));
+                localStorage.setItem('semioFirstVisit_v2', JSON.stringify(state.firstVisit));
+            } catch (e) {
+                console.warn("Could not save progress to localStorage.");
+            }
+        }
+
+        function loadProgress() {
+            try {
+                const savedStats = localStorage.getItem('semioOsteoProgress_v2');
+                const savedVisit = localStorage.getItem('semioFirstVisit_v2');
+                if (savedStats) {
+                    state.stats = JSON.parse(savedStats);
+                }
+                if (savedVisit) {
+                    state.firstVisit = JSON.parse(savedVisit);
+                }
+            } catch (e) {
+                console.warn("Could not load progress from localStorage.");
+            }
+        }
+
+        function showWelcomeMessage() {
+            if (state.firstVisit) {
+                alert("¡Bienvenido a la Plataforma de Estudio de Semiología!\n\nExplora los diferentes modos para aprender y practicar. Tu progreso se guardará automáticamente en este navegador.");
+                state.firstVisit = false;
+                saveProgress();
+            }
+        }
+
+        function showScreen(screenName) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenName).classList.add('active');
+            state.currentScreen = screenName;
+
+            const breadcrumb = document.getElementById('breadcrumb');
+            const homeBtn = document.getElementById('homeBtn');
+
+            if (screenName === 'menu') {
+                breadcrumb.textContent = 'Inicio';
+                homeBtn.style.display = 'none';
+                updateMenu();
+            } else {
+                const titles = {
+                    quiz: 'Quiz por Segmentos',
+                    flashcards: 'Flashcards Interactivas',
+                    exam: 'Examen Simulado',
+                    search: 'Búsqueda Rápida',
+                    stats: 'Estadísticas'
+                };
+                breadcrumb.textContent = `Inicio > ${titles[screenName]}`;
+                homeBtn.style.display = 'block';
+            }
+
+            if (screenName === 'flashcards' && !state.flashcards.isReviewMode) {
+                state.flashcards.isReviewMode = false;
+                document.getElementById('flashcardModeTitle').textContent = "Flashcards Interactivas";
+                loadFlashcard(0, maniobras);
+            } else if (screenName === 'stats') {
+                renderStats();
+            } else if (screenName === 'search') {
+                performSearch(); // Show all results initially
+            }
+        }
+
+        function updateMenu() {
+            const reviewCard = document.getElementById('reviewHardCard');
+            if (state.stats.flashcardsDifficult && state.stats.flashcardsDifficult.length > 0) {
+                reviewCard.style.display = 'flex';
+                reviewCard.querySelector('p').textContent = `Concéntrate en las ${state.stats.flashcardsDifficult.length} flashcards que marcaste como difíciles.`;
+            } else {
+                reviewCard.style.display = 'none';
+            }
+        }
+        
+        // --- QUIZ ---
+        function renderQuizSegments() {
+            const segments = [...new Set(maniobras.map(m => m.segmento))];
+            const container = document.getElementById('quizSegments');
+            container.innerHTML = segments.sort().map(seg => 
+                `<button class="segment-btn" onclick="selectQuizSegment('${seg}')">${seg}</button>`
+            ).join('');
+        }
+
+        function selectQuizSegment(segment) {
+            state.quiz.selectedSegment = segment;
+            const segmentStats = state.stats.quizBySegment?.[segment] || { correct: 0, incorrect: 0, total: 0 };
+            state.quiz.correctAnswers = segmentStats.correct;
+            state.quiz.incorrectAnswers = segmentStats.incorrect;
+            state.quiz.totalQuestions = segmentStats.total;
+            
+            document.querySelectorAll('.segment-btn').forEach(btn => btn.classList.toggle('active', btn.textContent === segment));
+            document.getElementById('quizContent').style.display = 'block';
+            loadQuizQuestion();
+        }
+
+        function loadQuizQuestion() {
+            let segmentManeuvers = maniobras.filter(m => m.segmento === state.quiz.selectedSegment);
+            if (segmentManeuvers.length > 1) {
+                segmentManeuvers = segmentManeuvers.filter(m => m.nombre !== state.quiz.lastManeuverName);
+            }
+            
+            const maneuver = segmentManeuvers[Math.floor(Math.random() * segmentManeuvers.length)];
+            state.quiz.currentQuestion = maneuver;
+            state.quiz.lastManeuverName = maneuver.nombre;
+            state.quiz.answered = false;
+
+            const questionTypes = [
+                { q: `¿Qué estructura principal evalúa la maniobra "${maneuver.nombre}"?`, a: maneuver.estructura_evaluada },
+                { q: `¿Cuál es el criterio de positividad para la maniobra de ${maneuver.nombre}?`, a: maneuver.criterio_positividad },
+                { q: `Un resultado positivo en la prueba "${maneuver.nombre}" sugiere un diagnóstico de:`, a: maneuver.diagnostico },
+                { q: `¿Qué maniobra se realiza con la siguiente técnica: "${maneuver.tecnica_completa}"?`, a: maneuver.nombre }
+            ];
+            
+            const questionType = questionTypes[Math.floor(Math.random() * questionTypes.length)];
+            const correctAnswer = questionType.a;
+
+            const wrongAnswers = maniobras
+                .filter(m => m.nombre !== maneuver.nombre)
+                .map(m => {
+                    if (questionType.q.includes('estructura')) return m.estructura_evaluada;
+                    if (questionType.q.includes('criterio')) return m.criterio_positividad;
+                    if (questionType.q.includes('diagnóstico')) return m.diagnostico;
+                    if (questionType.q.includes('técnica')) return m.nombre;
+                    return null;
+                })
+                .filter((v, i, a) => v && a.indexOf(v) === i && v !== correctAnswer)
+                .sort(() => 0.5 - Math.random())
+                .slice(0, 3);
+
+            const options = [correctAnswer, ...wrongAnswers].sort(() => 0.5 - Math.random());
+            
+            document.getElementById('quizQuestion').textContent = questionType.q;
+            document.getElementById('quizOptions').innerHTML = options.map(opt => 
+                `<button class="option-btn" onclick="selectQuizAnswer(this)">${opt}</button>`
+            ).join('');
+            
+            document.getElementById('quizFeedback').innerHTML = '';
+            document.getElementById('nextQuizBtn').style.display = 'none';
+            document.getElementById('nextQuizBtn').disabled = true;
+            updateQuizScore();
+        }
+
+        function selectQuizAnswer(button) {
+            if (state.quiz.answered) return;
+            state.quiz.answered = true;
+            
+            const selectedAnswer = button.textContent;
+            const correctAnswer = state.quiz.currentQuestion[Object.keys(state.quiz.currentQuestion).find(k => document.getElementById('quizQuestion').textContent.includes(k.split('_')[0]))];
+            const isCorrect = selectedAnswer === correctAnswer;
+
+            // Update stats
+            if (!state.stats.quizBySegment[state.quiz.selectedSegment]) {
+                state.stats.quizBySegment[state.quiz.selectedSegment] = { correct: 0, incorrect: 0, total: 0 };
+            }
+            const segStats = state.stats.quizBySegment[state.quiz.selectedSegment];
+            segStats.total++;
+            state.quiz.totalQuestions++;
+            
+            if (!state.stats.maneuverStats[state.quiz.currentQuestion.nombre]) {
+                state.stats.maneuverStats[state.quiz.currentQuestion.nombre] = { correct: 0, incorrect: 0 };
+            }
+            const manStats = state.stats.maneuverStats[state.quiz.currentQuestion.nombre];
+
+            if (isCorrect) {
+                segStats.correct++;
+                state.quiz.correctAnswers++;
+                manStats.correct++;
+            } else {
+                segStats.incorrect++;
+                state.quiz.incorrectAnswers++;
+                manStats.incorrect++;
+            }
+
+            // Visual feedback
+            document.querySelectorAll('#quizOptions .option-btn').forEach(btn => {
+                btn.disabled = true;
+                if (btn.textContent === correctAnswer) btn.classList.add('correct');
+                if (btn === button && !isCorrect) btn.classList.add('incorrect');
+            });
+            
+            const feedbackDiv = document.getElementById('quizFeedback');
+            const maneuver = state.quiz.currentQuestion;
+            if (isCorrect) {
+                feedbackDiv.innerHTML = `<div class="feedback correct">✅ ¡Correcto!</div>`;
+            } else {
+                feedbackDiv.innerHTML = `<div class="feedback incorrect">❌ Incorrecto. La respuesta correcta es: <strong>${correctAnswer}</strong><br><br>💡 <strong>Recordatorio (${maneuver.nombre}):</strong> ${maneuver.tips}</div>`;
+            }
+            
+            document.getElementById('nextQuizBtn').style.display = 'inline-block';
+            setTimeout(() => {
+                document.getElementById('nextQuizBtn').disabled = false;
+            }, 1000);
+            
+            updateQuizScore();
+            saveProgress();
+        }
+        
+        function nextQuizQuestion() { loadQuizQuestion(); }
+        function updateQuizScore() {
+            document.getElementById('quizCorrect').textContent = state.quiz.correctAnswers;
+            document.getElementById('quizIncorrect').textContent = state.quiz.incorrectAnswers;
+            document.getElementById('quizTotal').textContent = state.quiz.totalQuestions;
+        }
+
+        // --- FLASHCARDS ---
+        function loadFlashcard(index, sourceArray) {
+            state.flashcards.dataSource = sourceArray;
+            if (index < 0) index = sourceArray.length - 1;
+            if (index >= sourceArray.length) index = 0;
+
+            state.flashcards.currentIndex = index;
+            const maneuver = sourceArray[index];
+            
+            document.getElementById('flashcardName').textContent = maneuver.nombre;
+            document.getElementById('flashcardSegment').textContent = `📍 ${maneuver.segmento}`;
+            document.getElementById('flashcardDetails').innerHTML = `
+                <div class="flashcard-detail"><strong>🎯 Estructura:</strong> ${maneuver.estructura_evaluada}</div>
+                <div class="flashcard-detail"><strong>🔧 Técnica:</strong> ${maneuver.tecnica_completa}</div>
+                <div class="flashcard-detail"><strong>✅ Positividad:</strong> ${maneuver.criterio_positividad}</div>
+                <div class="flashcard-detail"><strong>🏥 Diagnóstico:</strong> ${maneuver.diagnostico}</div>
+                <div class="flashcard-detail" style="background: #fffbe6; padding: 8px; border-radius: 6px;"><strong>💡 Tip:</strong> ${maneuver.tips}</div>
+            `;
+            
+            document.getElementById('flashcardCounter').textContent = `Tarjeta ${index + 1} de ${sourceArray.length}`;
+            document.getElementById('flashcard').classList.remove('flipped');
+        }
+
+        function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); }
+        function nextCard() { loadFlashcard(state.flashcards.currentIndex + 1, state.flashcards.dataSource); }
+        function previousCard() { loadFlashcard(state.flashcards.currentIndex - 1, state.flashcards.dataSource); }
+        
+        function startReviewMode() {
+            const difficultManeuvers = maniobras.filter(m => state.stats.flashcardsDifficult.includes(m.nombre));
+            if (difficultManeuvers.length > 0) {
+                state.flashcards.isReviewMode = true;
+                document.getElementById('flashcardModeTitle').textContent = "Repasando Difíciles";
+                showScreen('flashcards');
+                loadFlashcard(0, difficultManeuvers);
+            }
+        }
+
+        function markDifficulty(level) {
+            const currentManeuverName = state.flashcards.dataSource[state.flashcards.currentIndex].nombre;
+            const difficultList = state.stats.flashcardsDifficult || [];
+            
+            if (level === 'easy') {
+                state.stats.flashcardsDifficult = difficultList.filter(name => name !== currentManeuverName);
+            } else {
+                if (!difficultList.includes(currentManeuverName)) {
+                    state.stats.flashcardsDifficult.push(currentManeuverName);
+                }
+            }
+            saveProgress();
+            nextCard();
+        }
+
+        // --- EXAM ---
+        function startExam() {
+            state.exam.timerEnabled = document.getElementById('timerCheckbox').checked;
+            state.exam.timeLeft = 900;
+            state.exam.currentIndex = 0;
+            state.exam.answers = [];
+
+            const shuffled = [...maniobras].sort(() => 0.5 - Math.random()).slice(0, 20);
+            state.exam.questions = shuffled.map(maneuver => {
+                const questionTypes = [
+                    { q: `¿Qué estructura evalúa la maniobra "${maneuver.nombre}"?`, a: maneuver.estructura_evaluada, key: 'estructura_evaluada' },
+                    { q: `¿Cuál es el criterio de positividad para la maniobra de ${maneuver.nombre}?`, a: maneuver.criterio_positividad, key: 'criterio_positividad' },
+                    { q: `Un resultado positivo en "${maneuver.nombre}" sugiere:`, a: maneuver.diagnostico, key: 'diagnostico' },
+                    { q: `¿Qué maniobra se realiza así: "${maneuver.tecnica_completa}"?`, a: maneuver.nombre, key: 'nombre' }
+                ];
+                const qt = questionTypes[Math.floor(Math.random() * questionTypes.length)];
+                const correctAns = qt.a;
+                const wrongAnswers = maniobras
+                    .filter(m => m.nombre !== maneuver.nombre)
+                    .map(m => m[qt.key])
+                    .filter((v, i, a) => v && a.indexOf(v) === i && v !== correctAns)
+                    .sort(() => 0.5 - Math.random())
+                    .slice(0, 3);
+                return {
+                    question: qt.q,
+                    correct: correctAns,
+                    options: [correctAns, ...wrongAnswers].sort(() => 0.5 - Math.random()),
+                    maneuver: maneuver
+                };
+            });
+
+            document.getElementById('examSetup').style.display = 'none';
+            document.getElementById('examContent').style.display = 'block';
+            if (state.exam.timerEnabled) {
+                document.getElementById('examTimer').style.display = 'block';
+                startTimer();
+            }
+            loadExamQuestion();
+        }
+
+        function startTimer() {
+            if (state.exam.timerInterval) clearInterval(state.exam.timerInterval);
+            state.exam.timerInterval = setInterval(() => {
+                state.exam.timeLeft--;
+                const minutes = Math.floor(state.exam.timeLeft / 60);
+                const seconds = state.exam.timeLeft % 60;
+                document.getElementById('timerDisplay').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                if (state.exam.timeLeft <= 0) {
+                    finishExam();
+                }
+            }, 1000);
+        }
+
+        function loadExamQuestion() {
+            const q = state.exam.questions[state.exam.currentIndex];
+            document.getElementById('examCounter').textContent = `Pregunta ${state.exam.currentIndex + 1} de 20`;
+            document.getElementById('examQuestion').textContent = q.question;
+            document.getElementById('examOptions').innerHTML = q.options.map(opt => `<button class="option-btn" onclick="selectExamOption(this)">${opt}</button>`).join('');
+        }
+
+        function selectExamOption(button) {
+            document.querySelectorAll('#examOptions .option-btn').forEach(btn => btn.classList.remove('selected'));
+            button.classList.add('selected');
+        }
+
+        function submitExamAnswer() {
+            const selectedBtn = document.querySelector('#examOptions .option-btn.selected');
+            if (!selectedBtn) {
+                alert('Por favor, selecciona una respuesta.');
+                return;
+            }
+
+            const question = state.exam.questions[state.exam.currentIndex];
+            state.exam.answers.push({
+                question: question.question,
+                selected: selectedBtn.textContent,
+                correct: question.correct,
+                isCorrect: selectedBtn.textContent === question.correct,
+                maneuver: question.maneuver
+            });
+            
+            state.exam.currentIndex++;
+            if (state.exam.currentIndex < state.exam.questions.length) {
+                loadExamQuestion();
+            } else {
+                finishExam();
+            }
+        }
+        
+        function finishExam() {
+            if (state.exam.timerInterval) clearInterval(state.exam.timerInterval);
+
+            const correctCount = state.exam.answers.filter(a => a.isCorrect).length;
+            const total = state.exam.questions.length;
+            const percentage = Math.round((correctCount / total) * 100);
+            
+            if (!state.stats.examHistory) state.stats.examHistory = [];
+            state.stats.examHistory.push({ date: new Date().toISOString(), score: percentage, correct: correctCount, total: total });
+            saveProgress();
+
+            document.getElementById('examContent').style.display = 'none';
+            document.getElementById('examResults').style.display = 'block';
+
+            document.getElementById('examPercentage').textContent = `${percentage}%`;
+            document.getElementById('examCorrectCount').textContent = correctCount;
+            document.getElementById('examIncorrectCount').textContent = total - correctCount;
+            
+            const message = percentage >= 90 ? '¡Excelente! Dominas la materia 🌟' :
+                            percentage >= 75 ? '¡Muy bien! Tienes un gran nivel 👏' :
+                            percentage >= 50 ? '¡Buen trabajo! Sigue practicando 💪' :
+                            'Sigue estudiando, ¡vas por buen camino! 📚';
+            document.getElementById('examMessage').textContent = message;
+
+            document.getElementById('wrongAnswersSection').innerHTML = '<h3>Revisión de Respuestas</h3>' + state.exam.answers.map(ans => `
+                <div class="wrong-answer-card" style="border-left: 5px solid ${ans.isCorrect ? 'var(--color-success)' : 'var(--color-error)'};">
+                    <strong>Pregunta:</strong> ${ans.question}<br>
+                    <strong>Tu respuesta:</strong> ${ans.selected} ${ans.isCorrect ? '✅' : '❌'}<br>
+                    ${!ans.isCorrect ? `<strong>Respuesta correcta:</strong> ${ans.correct}<br>` : ''}
+                    <hr style="margin: 10px 0; border: 0; border-top: 1px solid var(--color-border);">
+                    <div style="font-size: 14px; color: var(--color-text-secondary);">
+                        <strong>Maniobra:</strong> ${ans.maneuver.nombre} | <strong>Diagnóstico:</strong> ${ans.maneuver.diagnostico}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function resetExam() {
+            document.getElementById('examResults').style.display = 'none';
+            document.getElementById('examSetup').style.display = 'block';
+        }
+        
+        // --- SEARCH ---
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const resultsContainer = document.getElementById('searchResults');
+            const source = query.length < 2 ? maniobras : maniobras.filter(m => 
+                m.nombre.toLowerCase().includes(query) ||
+                m.segmento.toLowerCase().includes(query) ||
+                m.diagnostico.toLowerCase().includes(query) ||
+                m.estructura_evaluada.toLowerCase().includes(query)
+            );
+
+            if (source.length === 0) {
+                resultsContainer.innerHTML = '<p style="text-align: center; color: var(--color-text-secondary);">No se encontraron resultados.</p>';
+                return;
+            }
+
+            resultsContainer.innerHTML = source.map(m => {
+                let cardHTML = `
+                    <div class="result-card">
+                        <div class="result-title">📖 ${m.nombre}</div>
+                        <div class="result-segment">📍 ${m.segmento}</div>
+                        <div class="result-detail"><strong>🎯 Estructura:</strong> ${m.estructura_evaluada}</div>
+                        <div class="result-detail"><strong>🔧 Técnica:</strong> ${m.tecnica_completa}</div>
+                        <div class="result-detail"><strong>✅ Positividad:</strong> ${m.criterio_positividad}</div>
+                        <div class="result-detail"><strong>🏥 Diagnóstico:</strong> ${m.diagnostico}</div>
+                        <div class="result-detail" style="background: #fffbe6; padding: 8px; border-radius: 6px;"><strong>💡 Tip:</strong> ${m.tips}</div>
+                    </div>`;
+                if (query.length >= 2) {
+                    const regex = new RegExp(query, 'gi');
+                    cardHTML = cardHTML.replace(regex, (match) => `<mark>${match}</mark>`);
+                }
+                return cardHTML;
+            }).join('');
+        }
+        
+        // --- STATS ---
+        function renderStats() {
+            const totalAnswered = Object.values(state.stats.quizBySegment || {}).reduce((sum, seg) => sum + seg.total, 0);
+            const totalCorrect = Object.values(state.stats.quizBySegment || {}).reduce((sum, seg) => sum + seg.correct, 0);
+            
+            document.getElementById('totalPracticed').textContent = Object.keys(state.stats.maneuverStats || {}).length;
+            document.getElementById('totalQuestions').textContent = totalAnswered;
+            document.getElementById('successRate').textContent = totalAnswered > 0 ? `${Math.round((totalCorrect / totalAnswered) * 100)}%` : '0%';
+            document.getElementById('hardManeuvers').textContent = state.stats.flashcardsDifficult?.length || 0;
+            
+            renderQuizSegmentStats();
+            renderExamHistory();
+            renderHardestManeuvers();
+        }
+
+        function renderQuizSegmentStats() {
+            const container = document.getElementById('quizSegmentStats');
+            const data = state.stats.quizBySegment || {};
+            if (Object.keys(data).length === 0) {
+                container.innerHTML = '<p>Aún no has respondido quizzes.</p>';
+                return;
+            }
+            container.innerHTML = Object.entries(data)
+                .sort((a, b) => b[1].total - a[1].total)
+                .map(([segment, stats]) => {
+                    const pct = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
+                    const color = pct >= 80 ? 'var(--color-success)' : pct >= 50 ? '#f59e0b' : 'var(--color-error)';
+                    return `
+                        <div class="stat-progress-container">
+                            <strong>${segment}:</strong> ${stats.correct} / ${stats.total} (${pct}%)
+                            <div class="stat-progress-bar">
+                                <div class="stat-progress-fill" style="width: ${pct}%; background-color: ${color};"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+        }
+        
+        function renderHardestManeuvers() {
+            const container = document.getElementById('hardestManeuvers');
+            const data = state.stats.maneuverStats || {};
+            const hardest = Object.entries(data)
+                .map(([name, stats]) => ({
+                    name,
+                    accuracy: stats.correct + stats.incorrect > 0 ? stats.correct / (stats.correct + stats.incorrect) : 1,
+                    attempts: stats.correct + stats.incorrect
+                }))
+                .filter(m => m.attempts > 1 && m.accuracy < 0.6)
+                .sort((a, b) => a.accuracy - b.accuracy)
+                .slice(0, 5);
+
+            if (hardest.length === 0) {
+                container.innerHTML = '<p>¡Vas muy bien! No hay maniobras con bajo rendimiento por ahora.</p>';
+                return;
+            }
+            
+            container.innerHTML = hardest.map(m => `
+                <div class="stat-progress-container">
+                    <strong>${m.name}:</strong> ${Math.round(m.accuracy * 100)}% de acierto en ${m.attempts} intentos.
+                </div>
+            `).join('');
+        }
+
+        function renderExamHistory() {
+            const container = document.getElementById('examHistoryDisplay');
+            const history = state.stats.examHistory || [];
+            if (history.length === 0) {
+                container.innerHTML = '<p>No has completado ningún examen simulado.</p>';
+                return;
+            }
+            container.innerHTML = history.slice().reverse().map(exam => {
+                const date = new Date(exam.date).toLocaleDateString('es-ES');
+                const color = exam.score >= 80 ? 'var(--color-success)' : exam.score >= 50 ? '#f59e0b' : 'var(--color-error)';
+                return `<div class="stat-progress-container" style="border-left: 4px solid ${color};">
+                    <strong>${date}:</strong> ${exam.score}% (${exam.correct}/${exam.total})
+                </div>`;
+            }).join('');
+        }
+
+        // --- DATA MANAGEMENT ---
+        function exportProgress() {
+            try {
+                const dataStr = JSON.stringify(state.stats);
+                const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+                const exportFileDefaultName = 'semio_progreso.json';
+                const linkElement = document.createElement('a');
+                linkElement.setAttribute('href', dataUri);
+                linkElement.setAttribute('download', exportFileDefaultName);
+                linkElement.click();
+            } catch (e) {
+                alert("Error al exportar los datos.");
+            }
+        }
+        
+        function importProgress() { document.getElementById('fileInput').click(); }
+        
+        function handleFileImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedStats = JSON.parse(e.target.result);
+                    // Basic validation
+                    if (importedStats.quizBySegment || importedStats.examHistory) {
+                        state.stats = importedStats;
+                        saveProgress();
+                        alert("Progreso importado con éxito. Las estadísticas han sido actualizadas.");
+                        renderStats();
+                    } else {
+                        alert("El archivo no parece tener un formato válido.");
+                    }
+                } catch (err) {
+                    alert("Error al leer el archivo. Asegúrate de que es un archivo JSON válido.");
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = ''; // Reset input
+        }
+
+        // Initializer
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProgress();
+            showWelcomeMessage();
+            renderQuizSegments();
+            showScreen('menu');
+            window.addEventListener('beforeunload', saveProgress);
+        });
+    </script>
+</body>
+</html>
